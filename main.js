@@ -163,12 +163,18 @@
   const rpPath = document.getElementById('repoPanelPath');
   const rpLink = document.getElementById('repoPanelLink');
 
+  rpImg.addEventListener('error', () => { rpImg.parentElement.hidden = true; });
+
   function openRepo(row){
     const name = row.querySelector('.repo-name').textContent;
     const cat = currentLang==='fa' ? row.getAttribute('data-cat-label-fa') : row.getAttribute('data-cat-label-en');
     const desc = currentLang==='fa' ? row.getAttribute('data-desc-fa') : row.getAttribute('data-desc-en');
     const stack = (row.getAttribute('data-stack')||'').split(',').map(s=>s.trim()).filter(Boolean);
-    rpImg.src = row.getAttribute('data-img');
+    const preview = row.getAttribute('data-img');
+    rpImg.parentElement.hidden = !preview;
+    rpImg.alt = name;
+    if (preview) { rpImg.src = preview; }
+    else { rpImg.removeAttribute('src'); }
     rpCat.textContent = cat;
     rpTitle.textContent = name;
     rpPath.textContent = '~/projects/'+name;
